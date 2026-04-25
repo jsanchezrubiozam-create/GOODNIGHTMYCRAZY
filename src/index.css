@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+/* PWA & iOS Safari optimizations */
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100vh; /* fallback */
+  height: -webkit-fill-available;
+  overflow: hidden;
+  background-color: #080808;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+#root {
+  height: 100%;
+  height: -webkit-fill-available;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Standardized support for notch/safe areas */
+.safe-area-pt { padding-top: max(1rem, env(safe-area-inset-top)); }
+.safe-area-pb { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
